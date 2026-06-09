@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSCR Pro — The DSCR calculator real estate investors actually use</title>
+<meta name="description" content="Calculate Debt Service Coverage Ratio in 30 seconds. Compare scenarios. Bank-ready report. Built for rental property investors.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', system-ui, sans-serif; background: linear-gradient(135deg, #1a1408 0%, #3d2a08 50%, #1a1408 100%); min-height: 100vh; color: white; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; top: -20%; left: -10%; width: 60%; height: 60%; background: radial-gradient(circle, rgba(245, 158, 11, 0.4) 0%, transparent 70%); filter: blur(80px); z-index: 0; pointer-events: none; }
+  body::after { content: ''; position: fixed; bottom: -20%; right: -10%; width: 60%; height: 60%; background: radial-gradient(circle, rgba(217, 119, 6, 0.35) 0%, transparent 70%); filter: blur(80px); z-index: 0; pointer-events: none; }
+  .glass { background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%); border: 1px solid rgba(255, 255, 255, 0.15); }
+  .glass-strong { background: rgba(255, 255, 255, 0.13); backdrop-filter: blur(20px) saturate(200%); -webkit-backdrop-filter: blur(20px) saturate(200%); border: 1px solid rgba(255, 255, 255, 0.22); }
+  .glass-subtle { background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.08); }
+  .btn-primary { background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); box-shadow: 0 4px 20px rgba(245, 158, 11, 0.5); transition: all 0.2s ease; color: #1a1408; }
+  .btn-primary:hover { transform: translateY(-1px) scale(1.02); box-shadow: 0 8px 30px rgba(245, 158, 11, 0.7); }
+  .font-mono { font-family: 'JetBrains Mono', monospace; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .float-anim { animation: float 4s ease-in-out infinite; }
+  .gold-text { background: linear-gradient(135deg, #FCD34D, #F59E0B, #D97706); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .input-glass { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: white; transition: all 0.2s; }
+  .input-glass:focus { outline: none; border-color: #F59E0B; background: rgba(245, 158, 11, 0.08); }
+  .verdict-good { color: #34D399; }
+  .verdict-ok { color: #FBBF24; }
+  .verdict-bad { color: #F87171; }
+</style>
+</head>
+<body class="relative">
+  <div class="relative z-10">
+    <nav class="container mx-auto px-6 py-6 flex justify-between items-center">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-lg btn-primary flex items-center justify-center font-black">$</div>
+        <span class="text-xl font-black tracking-tight">DSCR<span class="gold-text">Pro</span></span>
+      </div>
+      <div class="hidden md:flex items-center gap-8 text-sm text-white/70">
+        <a href="#calculator" class="hover:text-white transition">Calculator</a>
+        <a href="#features" class="hover:text-white transition">Features</a>
+        <a href="#pricing" class="hover:text-white transition">Pricing</a>
+        <a href="#blog" class="hover:text-white transition">Blog</a>
+      </div>
+      <button class="glass px-4 py-2 rounded-lg text-sm font-medium hover:bg-white/15 transition">Sign in</button>
+    </nav>
+
+    <section class="container mx-auto px-6 pt-16 pb-16">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 glass-subtle px-3 py-1.5 rounded-full text-xs font-medium mb-6">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span class="text-white/80">🏠 Used by 47,000+ investors · 1.2M properties analyzed</span>
+        </div>
+        <h1 class="text-5xl md:text-6xl lg:text-7xl font-black leading-[1.0] tracking-tight mb-6">
+          The DSCR calculator<br>
+          <span class="gold-text">real estate investors</span><br>
+          actually use.
+        </h1>
+        <p class="text-lg text-white/70 max-w-2xl mx-auto leading-relaxed">Stop guessing. Plug in 4 numbers. Get a bank-ready DSCR in 30 seconds. Compare 3 financing scenarios side-by-side. Walk into the lender's office with confidence.</p>
+      </div>
+    </section>
+
+    <!-- Live calculator -->
+    <section id="calculator" class="container mx-auto px-6 pb-24">
+      <div class="grid lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
+        <!-- Inputs -->
+        <div class="glass-strong rounded-3xl p-8">
+          <h3 class="text-xl font-bold mb-6">Your deal</h3>
+          <div class="space-y-4">
+            <div>
+              <label class="text-sm text-white/60 mb-1 block">Monthly rent (gross)</label>
+              <div class="relative">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-white/50">$</span>
+                <input type="text" value="2,850" class="input-glass w-full rounded-xl pl-8 pr-4 py-3 font-mono">
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-sm text-white/60 mb-1 block">Property taxes / mo</label>
+                <div class="relative">
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-white/50 text-sm">$</span>
+                  <input type="text" value="285" class="input-glass w-full rounded-xl pl-7 pr-3 py-3 font-mono text-sm">
+                </div>
+              </div>
+              <div>
+                <label class="text-sm text-white/60 mb-1 block">Insurance / mo</label>
+                <div class="relative">
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-white/50 text-sm">$</span>
+                  <input type="text" value="125" class="input-glass w-full rounded-xl pl-7 pr-3 py-3 font-mono text-sm">
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-sm text-white/60 mb-1 block">HOA / mo</label>
+                <div class="relative">
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-white/50 text-sm">$</span>
+                  <input type="text" value="0" class="input-glass w-full rounded-xl pl-7 pr-3 py-3 font-mono text-sm">
+                </div>
+              </div>
+              <div>
+                <label class="text-sm text-white/60 mb-1 block">Maintenance reserve</label>
+                <div class="relative">
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-white/50 text-sm">$</span>
+                  <input type="text" value="285" class="input-glass w-full rounded-xl pl-7 pr-3 py-3 font-mono text-sm">
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-sm text-white/60 mb-1 block">Loan amount</label>
+                <div class="relative">
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-white/50 text-sm">$</span>
+                  <input type="text" value="285,000" class="input-glass w-full rounded-xl pl-7 pr-3 py-3 font-mono text-sm">
+                </div>
+              </div>
+              <div>
+                <label class="text-sm text-white/60 mb-1 block">Interest rate</label>
+                <div class="relative">
+                  <input type="text" value="7.25" class="input-glass w-full rounded-xl pl-4 pr-8 py-3 font-mono text-sm">
+                  <span class="absolute right-3 top-1/2 -translate-y-1/2 text-white/50 text-sm">%</span>
+                </div>
+              </div>
+            </div>
+            <button class="w-full btn-primary py-3 rounded-xl font-bold mt-2">Calculate DSCR →</button>
+          </div>
+        </div>
+
+        <!-- Result -->
+        <div class="float-anim">
+          <div class="glass-strong rounded-3xl p-8 mb-4">
+            <p class="text-sm text-white/60 mb-2">Your DSCR</p>
+            <div class="flex items-baseline gap-3 mb-3">
+              <div class="text-7xl font-black gold-text">1.31</div>
+              <div class="text-2xl text-white/50">x</div>
+            </div>
+            <div class="flex items-center gap-2 mb-4">
+              <span class="verdict-good text-2xl">✓</span>
+              <span class="font-semibold text-emerald-300">Likely to qualify with most DSCR lenders</span>
+            </div>
+            <div class="space-y-2 text-sm">
+              <div class="flex justify-between"><span class="text-white/60">Net operating income</span><span class="font-mono text-white">$2,155/mo</span></div>
+              <div class="flex justify-between"><span class="text-white/60">Debt service (P&I)</span><span class="font-mono text-white">$1,943/mo</span></div>
+              <div class="flex justify-between"><span class="text-white/60">Monthly cashflow</span><span class="font-mono text-emerald-300">+$212</span></div>
+              <div class="flex justify-between"><span class="text-white/60">Cash-on-cash return</span><span class="font-mono text-white">8.4%</span></div>
+            </div>
+          </div>
+
+          <div class="glass rounded-2xl p-6">
+            <p class="text-sm font-semibold mb-3">Lender thresholds</p>
+            <div class="space-y-2 text-sm">
+              <div class="flex justify-between"><span class="text-white/70">Most lenders (1.20+)</span><span class="verdict-good font-semibold">✓ You qualify</span></div>
+              <div class="flex justify-between"><span class="text-white/70">Premium lenders (1.25+)</span><span class="verdict-good font-semibold">✓ You qualify</span></div>
+              <div class="flex justify-between"><span class="text-white/70">Strict lenders (1.40+)</span><span class="verdict-bad font-semibold">✗ Need to negotiate</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="container mx-auto px-6 py-16">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">More than a calculator.</h2>
+        <p class="text-white/60 text-lg">Your full DSCR analysis toolkit.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-4 max-w-5xl mx-auto">
+        <div class="glass rounded-3xl p-8 hover:bg-white/10 transition">
+          <div class="text-4xl mb-3">📊</div>
+          <h3 class="text-xl font-semibold mb-2">Compare 3 scenarios</h3>
+          <p class="text-white/60 text-sm leading-relaxed">Side-by-side: 25% down vs 30% vs 35%. Different rates, different terms. See which one a lender would actually approve.</p>
+        </div>
+        <div class="glass rounded-3xl p-8 hover:bg-white/10 transition">
+          <div class="text-4xl mb-3">📄</div>
+          <h3 class="text-xl font-semibold mb-2">Bank-ready PDF report</h3>
+          <p class="text-white/60 text-sm leading-relaxed">One click → formatted PDF with property, assumptions, DSCR, cash flow, sensitivity analysis. Print it. Hand it to the loan officer. Close faster.</p>
+        </div>
+        <div class="glass rounded-3xl p-8 hover:bg-white/10 transition">
+          <div class="text-4xl mb-3">🏘️</div>
+          <h3 class="text-xl font-semibold mb-2">Portfolio dashboard</h3>
+          <p class="text-white/60 text-sm leading-relaxed">Save unlimited properties. See your total DSCR, total cashflow, total equity at a glance. Refinance decisions become obvious.</p>
+        </div>
+        <div class="glass rounded-3xl p-8 hover:bg-white/10 transition">
+          <div class="text-4xl mb-3">🔮</div>
+          <h3 class="text-xl font-semibold mb-2">Stress test scenarios</h3>
+          <p class="text-white/60 text-sm leading-relaxed">"What if vacancy hits 12%?" "What if rates go to 8.5%?" See your DSCR at 5 vacancy levels and 3 rate scenarios.</p>
+        </div>
+        <div class="glass rounded-3xl p-8 hover:bg-white/10 transition">
+          <div class="text-4xl mb-3">📈</div>
+          <h3 class="text-xl font-semibold mb-2">Rent comps from RentCast</h3>
+          <p class="text-white/60 text-sm leading-relaxed">Enter an address, get comp rents for the last 90 days. Don't guess at "monthly rent" — know it.</p>
+        </div>
+        <div class="glass rounded-3xl p-8 hover:bg-white/10 transition">
+          <div class="text-4xl mb-3">🤝</div>
+          <h3 class="text-xl font-semibold mb-2">Lender directory</h3>
+          <p class="text-white/60 text-sm leading-relaxed">Vetted DSCR lenders by state. Their min DSCR, max LTV, typical rate. Skip the cold calls.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="container mx-auto px-6 py-8">
+      <div class="glass rounded-2xl px-8 py-6 flex flex-wrap items-center justify-around gap-8 text-center">
+        <div><div class="text-3xl font-black gold-text">$8.2B</div><p class="text-xs text-white/50 mt-1 uppercase tracking-wide">Property analyzed</p></div>
+        <div class="w-px h-12 bg-white/10"></div>
+        <div><div class="text-3xl font-black gold-text">47K+</div><p class="text-xs text-white/50 mt-1 uppercase tracking-wide">Active investors</p></div>
+        <div class="w-px h-12 bg-white/10"></div>
+        <div><div class="text-3xl font-black gold-text">11 days</div><p class="text-xs text-white/50 mt-1 uppercase tracking-wide">Avg time to close</p></div>
+        <div class="w-px h-12 bg-white/10"></div>
+        <div><div class="text-3xl font-black gold-text">4.9★</div><p class="text-xs text-white/50 mt-1 uppercase tracking-wide">App Store</p></div>
+      </div>
+    </section>
+
+    <!-- Testimonial -->
+    <section class="container mx-auto px-6 py-16">
+      <div class="glass rounded-3xl p-12 max-w-3xl mx-auto">
+        <div class="text-5xl text-amber-400/40 mb-4">"</div>
+        <p class="text-2xl font-medium leading-relaxed mb-6">Closed on 7 doors in 14 months. DSCR Pro is the first tab I open when I find a deal. I literally don't underwrite without it.</p>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full btn-primary flex items-center justify-center font-black text-amber-900">JM</div>
+          <div>
+            <p class="font-semibold">James Mitchell</p>
+            <p class="text-sm text-white/60">7-door portfolio · Phoenix, AZ · 4 years investing</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="container mx-auto px-6 py-16">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl font-bold mb-4">Free is plenty. Pro is unfair.</h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <div class="glass rounded-3xl p-8">
+          <p class="text-sm font-medium text-white/60 mb-2">Free</p>
+          <div class="text-4xl font-bold mb-1">$0</div>
+          <p class="text-sm text-white/50 mb-6">For your first few deals</p>
+          <ul class="space-y-3 text-sm text-white/80 mb-8">
+            <li class="flex gap-2"><span class="text-amber-300">✓</span> 5 property analyses/mo</li>
+            <li class="flex gap-2"><span class="text-amber-300">✓</span> Basic DSCR + cash flow</li>
+            <li class="flex gap-2"><span class="text-amber-300">✓</span> 1 scenario at a time</li>
+            <li class="flex gap-2"><span class="text-amber-300">✓</span> No PDF export</li>
+          </ul>
+          <button class="w-full glass py-3 rounded-xl font-semibold hover:bg-white/15 transition">Start free</button>
+        </div>
+        <div class="glass-strong rounded-3xl p-8 relative border-amber-400/50">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 btn-primary px-3 py-1 rounded-full text-xs font-bold">Most popular</div>
+          <p class="text-sm font-medium text-white/60 mb-2">Pro</p>
+          <div class="text-4xl font-bold mb-1">$29<span class="text-lg text-white/50 font-normal">/mo</span></div>
+          <p class="text-sm text-white/50 mb-6">For serious investors</p>
+          <ul class="space-y-3 text-sm text-white/80 mb-8">
+            <li class="flex gap-2"><span class="text-amber-300">✓</span> Unlimited property analyses</li>
+            <li class="flex gap-2"><span class="text-amber-300">✓</span> 3-scenario comparison</li>
+            <li class="flex gap-2"><span class="text-amber-300">✓</span> Bank-ready PDF reports</li>
+            <li class="flex gap-2"><span class="text-amber-300">✓</span> Stress test + sensitivity</li>
+            <li class="flex gap-2"><span class="text-amber-300">✓</span> Rent comps (RentCast)</li>
+            <li class="flex gap-2"><span class="text-amber-300">✓</span> Lender directory</li>
+            <li class="flex gap-2"><span class="text-amber-300">✓</span> Portfolio dashboard</li>
+          </ul>
+          <button class="w-full btn-primary py-3 rounded-xl font-bold">Go Pro →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="container mx-auto px-6 py-16">
+      <div class="glass-strong rounded-3xl p-16 text-center relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-amber-500/20 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2"></div>
+        <div class="relative z-10">
+          <div class="text-5xl mb-4">🏠</div>
+          <h2 class="text-4xl md:text-5xl font-black mb-4">Run the numbers. Then run the deal.</h2>
+          <p class="text-white/70 mb-8 max-w-xl mx-auto">5 free analyses a month. No credit card. No catch. Just the tool every DSCR investor wishes they had 10 properties ago.</p>
+          <button class="btn-primary px-8 py-4 rounded-xl font-bold text-lg">Calculate my first DSCR →</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="container mx-auto px-6 py-12 border-t border-white/5">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-white/50">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-lg btn-primary flex items-center justify-center font-black text-amber-900 text-xs">$</div>
+          <span class="font-semibold text-white/80">DSCR Pro</span>
+        </div>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-white transition">Privacy</a>
+          <a href="#" class="hover:text-white transition">Terms</a>
+          <a href="#" class="hover:text-white transition">For lenders</a>
+          <a href="#" class="hover:text-white transition">Contact</a>
+        </div>
+        <p>© 2025 DSCR Pro</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
